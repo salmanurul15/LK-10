@@ -1,58 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LK-10 & LK-11: Pengelolaan Data Mahasiswa (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek ini adalah aplikasi pengelolaan data mahasiswa berbasis web yang dikembangkan menggunakan **Laravel**, **Bootstrap 5**, dan **WorkOS AuthKit** untuk sistem autentikasi single sign-on (SSO). 
 
-## About Laravel
+Sebagai bagian dari tugas **LK-11**, proyek ini telah dianalisis, diperbaiki dari beberapa bug minor, serta dilakukan refactoring kode agar lebih bersih (*clean code*), modular, dan efisien.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Identitas Mahasiswa
+* **Nama:** Salma Nurul Aliyah  
+* **NIM:** 24102036  
+* **Mata Kuliah:** Pemrograman Web  
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Ringkasan Perubahan (LK-11)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Laporan lengkap mengenai perubahan ini dapat dilihat pada file [LK-11.md](file:///d:/D/laragon/www/LK-10/LK-11.md). Berikut adalah ringkasannya:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Perbaikan Bug Minor (Bug Fix Log)
+* **Perbaikan Tampilan Pagination (UI Bug):** Menyetel paginator Laravel agar menggunakan tema Bootstrap 5 (`Paginator::useBootstrapFive()`) menggantikan tema Tailwind CSS default yang merusak tampilan visual halaman daftar mahasiswa.
+* **Perbaikan Tag Bahasa HTML (Localization Bug):** Mengubah atribut HTML `lang="en"` menjadi `lang="id"` pada layout utama agar konsisten dengan seluruh konten aplikasi yang menggunakan Bahasa Indonesia.
+* **Keamanan Form Frontend (UX / DB Safety Bug):** Menambahkan atribut `maxlength` pada input text NIM (20 karakter), Nama Lengkap (100 karakter), Email (100 karakter), dan Jurusan (100 karakter) di form tambah dan edit mahasiswa untuk mencegah input berlebih sebelum dikirim ke server.
+* **Logika Batasan Angkatan (Logical Bug):** Melonggarkan batas atas validasi angkatan mahasiswa dari tahun saat ini (`date('Y')`) menjadi tahun saat ini + 1 (`date('Y') + 1`) untuk memfasilitasi administrasi angkatan masa depan.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 2. Refactoring Kode (Refactoring Log)
+* **Route Model Binding:** Menyederhanakan method `edit`, `update`, dan `destroy` di `MahasiswaController` dengan memanfaatkan fitur Route Model Binding Laravel (`Mahasiswa $mahasiswa`) untuk menggantikan query manual `findOrFail($id)`.
+* **DRY Login Routes:** Menghapus duplikasi logika rute login (closure di `web.php` untuk rute `/`, `/auth/login`, dan `/login-page`) dan mengonsolidasikannya ke dalam satu method `showLoginForm()` di `AuthController`.
+* **Sentralisasi Aturan Validasi:** Memindahkan definisi aturan validasi input mahasiswa dari masing-masing controller web dan API ke dalam satu method statis `rules($id)` di model `Mahasiswa` untuk menghindari redudansi kode.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Cara Menjalankan Proyek
 
+### 1. Prasyarat
+* PHP >= 8.2
+* Composer
+* Node.js & NPM
+* Server Database (MySQL / MariaDB)
+
+### 2. Instalasi
+Clone repositori ini, lalu masuk ke direktori proyek dan jalankan perintah:
 ```bash
-composer require laravel/boost --dev
+# Instal dependensi PHP
+composer install
 
-php artisan boost:install
+# Instal dependensi Frontend
+npm install
+
+# Buat file konfigurasi .env
+copy .env.example .env
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 3. Konfigurasi Database & WorkOS
+Atur koneksi database dan kredensial WorkOS Anda di file `.env`:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database
+DB_USERNAME=root
+DB_PASSWORD=
 
-## Contributing
+WORKOS_CLIENT_ID=client_xxx
+WORKOS_API_KEY=key_xxx
+WORKOS_REDIRECT_URI=http://localhost:8000/auth/callback
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Jalankan migrasi database:
+```bash
+php artisan migrate
+```
 
-## Code of Conduct
+### 4. Menjalankan Server Aplikasi
+Jalankan server lokal Laravel dan build frontend:
+```bash
+# Jalankan server Laravel
+php artisan serve
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Jalankan Vite server (opsional untuk asset bundling)
+npm run dev
+```
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Menjalankan Pengujian (Tests)
+Untuk memastikan seluruh komponen berjalan normal dan tidak ada fungsi yang rusak setelah perbaikan, jalankan pengujian unit/fitur:
+```bash
+php artisan test
+```

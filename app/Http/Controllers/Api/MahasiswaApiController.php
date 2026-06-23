@@ -23,13 +23,7 @@ class MahasiswaApiController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'nim'      => 'required|string|max:20|unique:mahasiswas',
-            'nama'     => 'required|string|max:100',
-            'email'    => 'required|email|unique:mahasiswas',
-            'jurusan'  => 'required|string|max:100',
-            'angkatan' => 'required|integer|min:2000|max:' . date('Y'),
-        ]);
+        $validator = Validator::make($request->all(), Mahasiswa::rules());
         if ($validator->fails()) {
             return response()->json([
                 'success' => false,
@@ -74,13 +68,7 @@ class MahasiswaApiController extends Controller
                 'message' => 'Data mahasiswa tidak ditemukan'
             ], 404);
         }
-        $validator = Validator::make($request->all(), [
-            'nim'      => 'required|string|max:20|unique:mahasiswas,nim,' . $id,
-            'nama'     => 'required|string|max:100',
-            'email'    => 'required|email|unique:mahasiswas,email,' . $id,
-            'jurusan'  => 'required|string|max:100',
-            'angkatan' => 'required|integer|min:2000|max:' . date('Y'),
-        ]);
+        $validator = Validator::make($request->all(), Mahasiswa::rules($id));
         if ($validator->fails()) {
             return response()->json([
                 'success' => false,

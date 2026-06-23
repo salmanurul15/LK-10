@@ -16,7 +16,8 @@
                         <label class="form-label fw-semibold">NIM</label>
                         <input type="text" name="nim"
                             class="form-control @error('nim') is-invalid @enderror"
-                            value="{{ old('nim', $mahasiswa->nim) }}">
+                            value="{{ old('nim', $mahasiswa->nim) }}"
+                            maxlength="20">
                         @error('nim')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -26,7 +27,8 @@
                         <label class="form-label fw-semibold">Nama Lengkap</label>
                         <input type="text" name="nama"
                             class="form-control @error('nama') is-invalid @enderror"
-                            value="{{ old('nama', $mahasiswa->nama) }}">
+                            value="{{ old('nama', $mahasiswa->nama) }}"
+                            maxlength="100">
                         @error('nama')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -36,7 +38,8 @@
                         <label class="form-label fw-semibold">Email</label>
                         <input type="email" name="email"
                             class="form-control @error('email') is-invalid @enderror"
-                            value="{{ old('email', $mahasiswa->email) }}">
+                            value="{{ old('email', $mahasiswa->email) }}"
+                            maxlength="100">
                         @error('email')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -46,7 +49,8 @@
                         <label class="form-label fw-semibold">Jurusan</label>
                         <input type="text" name="jurusan"
                             class="form-control @error('jurusan') is-invalid @enderror"
-                            value="{{ old('jurusan', $mahasiswa->jurusan) }}">
+                            value="{{ old('jurusan', $mahasiswa->jurusan) }}"
+                            maxlength="100">
                         @error('jurusan')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror

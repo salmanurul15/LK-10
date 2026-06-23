@@ -5,26 +5,11 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MahasiswaController;
 
-Route::get('/', function () {
-    if (Auth::check()) {
-        return redirect()->route('mahasiswa.index');
-    }
-    return view('auth.login');
-});
+Route::get('/', [AuthController::class, 'showLoginForm']);
 
-Route::get('/auth/login', function () {
-    if (Auth::check()) {
-        return redirect()->route('mahasiswa.index');
-    }
-    return view('auth.login');
-})->name('login');
+Route::get('/auth/login', [AuthController::class, 'showLoginForm'])->name('login');
 
-Route::get('/login-page', function () {
-    if (Auth::check()) {
-        return redirect()->route('mahasiswa.index');
-    }
-    return view('auth.login');
-})->name('login-page');
+Route::get('/login-page', [AuthController::class, 'showLoginForm'])->name('login-page');
 
 Route::get('/auth/redirect', [AuthController::class, 'login'])->name('auth.redirect');
 Route::get('/auth/callback', [AuthController::class, 'callback'])->name('auth.callback');

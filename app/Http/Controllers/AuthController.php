@@ -122,4 +122,16 @@ class AuthController extends Controller
 
         return redirect()->route('login');
     }
+
+    /**
+     * Tampilkan form login jika belum terautentikasi.
+     */
+    public function showLoginForm()
+    {
+        if (Auth::check()) {
+            return redirect()->route('mahasiswa.index');
+        }
+        return view('auth.login');
+    }
 }
+

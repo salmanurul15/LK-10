@@ -15,7 +15,8 @@
                         <label class="form-label fw-semibold">NIM</label>
                         <input type="text" name="nim"
                             class="form-control @error('nim') is-invalid @enderror"
-                            value="{{ old('nim') }}" placeholder="Contoh: 20210001">
+                            value="{{ old('nim') }}" placeholder="Contoh: 20210001"
+                            maxlength="20">
                         @error('nim')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -25,7 +26,8 @@
                         <label class="form-label fw-semibold">Nama Lengkap</label>
                         <input type="text" name="nama"
                             class="form-control @error('nama') is-invalid @enderror"
-                            value="{{ old('nama') }}" placeholder="Contoh: Budi Santoso">
+                            value="{{ old('nama') }}" placeholder="Contoh: Budi Santoso"
+                            maxlength="100">
                         @error('nama')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -35,7 +37,8 @@
                         <label class="form-label fw-semibold">Email</label>
                         <input type="email" name="email"
                             class="form-control @error('email') is-invalid @enderror"
-                            value="{{ old('email') }}" placeholder="Contoh: budi@email.com">
+                            value="{{ old('email') }}" placeholder="Contoh: budi@email.com"
+                            maxlength="100">
                         @error('email')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -45,7 +48,8 @@
                         <label class="form-label fw-semibold">Jurusan</label>
                         <input type="text" name="jurusan"
                             class="form-control @error('jurusan') is-invalid @enderror"
-                            value="{{ old('jurusan') }}" placeholder="Contoh: Teknik Informatika">
+                            value="{{ old('jurusan') }}" placeholder="Contoh: Teknik Informatika"
+                            maxlength="100">
                         @error('jurusan')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
